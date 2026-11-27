@@ -1,9 +1,9 @@
 cask "lumireel" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.1.2"
-  sha256 arm:   "da0f3cd762b986c8c545179124117ed05ce9384f83a5e0ae9aff920d8dd9f9eb",
-         intel: "608ebbe55e963bd6e954cc988fde58792eb8323601704e709ecc42e0005cab13"
+  version "0.1.3"
+  sha256 arm:   "6b195932bb936aa8724a018dd467f49f1e4d88418e117847080501194fa273e6",
+         intel: "a4b73f82217c84051ab6ad9e2a70b18a4adb6bb5bcec959fc7543cf49b079f02"
 
   url "https://github.com/osdodo/lumireel/releases/download/v#{version}/lumireel-#{version}-macos-#{arch}.dmg"
   name "lumireel"
