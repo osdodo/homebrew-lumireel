@@ -1,0 +1,37 @@
+name: Sync lumireel cask
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+
+concurrency: sync-cask
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the cask for a newer stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh release view --repo osdodo/lumireel --json tagName --jq .tagName)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 0
+          version=${tag#v}
+          current=$(awk -F'"' '/^  version / {print $2}' Casks/lumireel.rb)
+          [[ -n "$current" ]]
+          if [[ "$version" == "$current" || $(printf '%s\n' "$version" "$current" | sort -V | tail -1) != "$version" ]]; then
+            exit 0
+          fi
+          ./update-cask.sh "$version"
+          ruby -c Casks/lumireel.rb
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "lumireel $version" -- Casks/lumireel.rb
+          git push

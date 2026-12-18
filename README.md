@@ -21,7 +21,7 @@ xattr -dr com.apple.quarantine /Applications/lumireel.app
 
 ## Updating the cask
 
-After a `vX.Y.Z` release is published on osdodo/lumireel:
+The **Sync lumireel cask** workflow checks for newer stable releases hourly and can also run from the Actions tab. It updates both Mac checksums before publishing the cask. To update manually on macOS, run the following after a release.
 
 ```bash
 ./update-cask.sh X.Y.Z

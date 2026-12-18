@@ -20,8 +20,10 @@ sha() {
 ARM_SHA=$(sha arm64)
 INTEL_SHA=$(sha x86_64)
 
-sed -i '' "s/version \".*\"/version \"$VERSION\"/" "$CASK"
-sed -i '' "s/arm:   \"[0-9a-f]*\"/arm:   \"$ARM_SHA\"/" "$CASK"
-sed -i '' "s/intel: \"[0-9a-f]*\"/intel: \"$INTEL_SHA\"/" "$CASK"
+sed -e "s/version \".*\"/version \"$VERSION\"/" \
+    -e "s/arm:   \"[0-9a-f]*\"/arm:   \"$ARM_SHA\"/" \
+    -e "s/intel: \"[0-9a-f]*\"/intel: \"$INTEL_SHA\"/" \
+    "$CASK" > "$tmp/lumireel.rb"
+mv "$tmp/lumireel.rb" "$CASK"
 
 echo "Updated $CASK to $VERSION (arm64 $ARM_SHA, x86_64 $INTEL_SHA)"
